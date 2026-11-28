@@ -295,7 +295,7 @@ Run names in the data files are short tool names (for example `minicpmocr-keepal
 
 ## Licence
 
-To be decided before publication.
+Code (`code/`): MIT, see [LICENSE](LICENSE). Report and data: CC BY 4.0, see [LICENSE-DATA](LICENSE-DATA).
 
 ## Contact
 

@@ -55,4 +55,5 @@ These picks are for documents like ours. Your documents may give a different ans
 
 ## Licence
 
-To be decided.
+- Code (`code/`): [MIT](LICENSE).
+- Report and data (`README.md`, `DETAILS.md`, `data/`): [CC BY 4.0](LICENSE-DATA).
