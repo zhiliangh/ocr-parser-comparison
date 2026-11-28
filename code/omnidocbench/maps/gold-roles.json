@@ -1,0 +1,40 @@
+{
+ "schema": "odb-gold-roles/v1",
+ "rule": "OD1-OD3 of eval/prompts/v1-odb-ours.md. reference = body text without page furniture; table = gold html, its cell text is reference text for numbers and words; formula = out of both sides (OD2); furniture = out of the reference, output not removed (OD1); excluded = no gold text, output blocks mostly inside (>= 50% of their box area) leave NP and TP (OD3).",
+ "roles": {
+  "text_block": "reference",
+  "title": "reference",
+  "reference": "reference",
+  "code_txt": "reference",
+  "list_group": "reference",
+  "figure_caption": "reference",
+  "table_caption": "reference",
+  "table_footnote": "reference",
+  "figure_footnote": "reference",
+  "page_footnote": "reference",
+  "equation_caption": "reference",
+  "code_txt_caption": "reference",
+  "equation_explanation": "reference",
+  "table": "table",
+  "equation_isolated": "formula",
+  "equation_semantic": "formula",
+  "header": "furniture",
+  "footer": "furniture",
+  "page_number": "furniture",
+  "abandon": "excluded",
+  "figure": "excluded",
+  "text_mask": "excluded",
+  "chart_mask": "excluded",
+  "table_mask": "excluded",
+  "unknown_mask": "excluded",
+  "organic_chemical_formula_mask": "excluded",
+  "need_mask": "excluded",
+  "algorithm_mask": "excluded"
+ },
+ "decided_in_item_1": {
+  "code_txt_caption": "not named in OD1; a caption of code (3 blocks, 174 characters) is body text by the OD1 principle, as figure_caption and table_caption",
+  "equation_explanation": "not named in OD1; 16 blocks of printed prose that explain an equation (383 characters), none inside another text block (box >= 80%); body text by the OD1 principle",
+  "equation_semantic": "not named; 160 boxes with no text and no latex; role formula, so they add nothing to either side",
+  "list_group": "named in OD1; all 79 blocks are containers with empty text, so they add no reference text"
+ }
+}

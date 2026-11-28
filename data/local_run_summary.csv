@@ -1,0 +1,38 @@
+engine_config,run,text_recall,number_recall,number_precision,table_accuracy_95ci,table_contradictions_per_1000,text_precision_median,seconds_per_page,failed_pages_of_2075,recovered_crashes
+DeepSeek-OCR-2 (A grounding),deepseek-ocr-2-grounding,94.1,84.1,98.1,57.6 (49.7–66.0),66.2,97.4,11.23,0,0
+Docling (B force-OCR),docling-forceocr,92.5,87.1,98.1,51.9 (38.6–64.3),33.6,95.4,2.09,0,0
+GLM-OCR (A vendor),glmocr-vendor,94.1,84.5,98.2,72.2 (60.5–81.4),29.9,97.6,4.29,0,1: A78 (vLLM CUDA assert; page kept with 3 region errors)
+"GLM-OCR (B keep-all, reference containers removed)",glmocr-keepall-noref,95.8,88.3,97.9,73.8 (62.1–82.9),28.9,97.0,5.24,0,0
+LightOnOCR-3 0.8B (grounding),lightonocr-0.8B-grounding,96.6,94.4,84.0,79.1 (71.1–85.4),41.9,93.7,13.97,0,0
+LightOnOCR-3 1B (grounding),lightonocr-1B-grounding,96.6,94.1,80.3,75.6 (65.7–83.4),45.1,94.6,14.00,0,0
+MinerU (C pipeline OCR),mineru-pipeline-ocr,95.6,85.9,94.5,41.7 (29.4–55.9),85.5,97.1,1.11,0,0
+"MiniCPM-OCR 1.0 (A vendor, charts removed)",minicpmocr-vendor-nochart,94.1,85.6,99.7,76.5 (67.4–84.9),17.6,98.3,3.56,0,0
+"MiniCPM-OCR 1.0 (B keep-all, charts removed)",minicpmocr-keepall-nochart,95.9,89.6,99.5,77.1 (68.0–85.4),16.4,97.3,3.79,0,0
+"MiniCPM-OCR 1.0, SDK 1.0.5 (B keep-all, charts removed)",minicpmocr105-keepall-nochart,95.9,89.8,99.5,76.9 (67.4–85.2),17.1,97.3,4.48,0,0
+OvisOCR3 (A structured),ovisocr3-structured,96.0,89.8,99.7,74.7 (66.5–82.5),40.8,98.1,13.08,0,0
+"OXR-1.0 (A, header/footer kept)",oxr-keephf,94.8,88.2,89.2,73.5 (67.0–79.4),38.0,96.6,5.51,"2 (0.10%): A61 p3, p7","3: spill-guard stops on A04, A16, A82"
+"OXR-1.0 (A, header/footer removed)",oxr-nohf,93.4,84.9,89.4,73.1 (66.6–79.1),41.0,97.4,5.51,"2 (0.10%): A61 p3, p7","3: spill-guard stops on A04, A16, A82"
+PaddleOCR-VL-1.6,paddle-vl,94.2,85.0,99.4,73.2 (61.6–82.6),42.5,97.9,24.54,0,0
+PP-StructureV3,paddle-structure,93.9,85.4,75.6,33.3 (23.0–44.9),74.0,95.7,7.58,0,0
+TeleOCR (A detection),teleocr-detection,95.2,88.1,94.5,71.9 (58.9–82.5),75.7,97.2,7.02,0,0
+Unlimited-OCR-2 (B single),unlimited-ocr-2-single,95.8,88.4,99.2,65.5 (55.1–73.7),74.0,97.3,58.85,0,0
+MinerU (D hybrid),mineru-hybrid,96.2,89.9,98.5,70.8 (57.3–83.7),15.9,98.0,0.85,0,0
+MinerU (B vlm),mineru-vlm,96.2,90.5,99.6,86.0 (79.8–90.7),12.6,98.1,2.10,0,0
+Docling (A text layer),docling-textlayer,96.1,90.5,98.4,56.5 (46.2–65.4),79.7,97.5,1.29,0,0
+GLM-OCR (B keep-all),glmocr-keepall,95.9,89.3,86.4,73.8 (62.1–82.9),28.9,89.2,5.24,0,0
+LightOnOCR-3 0.8B (plain),lightonocr-0.8B-plain,96.3,91.6,94.3,75.6 (65.9–82.9),53.7,97.1,9.92,0,0
+LightOnOCR-3 0.8B (consolidated),lightonocr-0.8B-consolidated,96.4,94.9,98.3,64.0 (46.4–78.5),35.7,98.7,23.90,0,0
+LightOnOCR-3 0.8B (consolidated v2),lightonocr-0.8B-consolidated-v2,96.5,95.1,96.9,63.9 (46.5–78.5),35.8,97.0,23.90,0,0
+LightOnOCR-3 1B (plain),lightonocr-1B-plain,96.4,91.2,98.3,73.4 (61.6–81.8),48.5,97.0,10.13,0,0
+LightOnOCR-3 1B (consolidated),lightonocr-1B-consolidated,96.5,94.7,97.6,58.8 (42.1–73.2),32.0,98.6,24.14,0,0
+LightOnOCR-3 1B (consolidated v2),lightonocr-1B-consolidated-v2,96.7,94.9,95.5,59.1 (42.1–73.7),33.3,96.9,24.14,0,0
+LiteParse,liteparse,96.2,93.8,97.5,13.3 (9.3–19.8),24.6,98.6,0.67 (local CPU),0,0
+LlamaParse,llamaparse,96.7,94.2,74.3,65.2 (56.4–72.0),34.7,95.2,"0.92 (cloud, client time)",0,not recorded (cloud)
+MinerU (A pipeline auto),mineru-pipeline-auto,95.9,88.4,95.2,37.9 (27.6–53.1),78.9,97.2,0.86,0,0
+MiniCPM-OCR 1.0 (A vendor),minicpmocr-vendor,94.5,89.4,90.4,78.4 (71.5–85.1),24.2,97.2,3.56,0,0
+MiniCPM-OCR 1.0 (B keep-all),minicpmocr-keepall,96.3,93.2,89.0,79.1 (72.3–85.6),23.0,96.1,3.79,0,0
+"MiniCPM-OCR 1.0, SDK 1.0.5 (B keep-all)",minicpmocr105-keepall,96.3,93.2,90.8,79.0 (72.1–85.2),20.7,95.9,4.48,0,0
+OvisOCR3 (B markdown),ovisocr3-markdown,96.3,90.6,99.7,73.6 (68.4–79.3),68.1,97.5,6.84,0,0
+PaddleOCR (consolidated),paddle-consolidated,96.6,95.5,94.7,52.6 (36.3–68.9),27.9,96.9,33.61,0,0
+"PaddleOCR (text, PP-OCRv5)",paddle-text,96.7,94.9,95.0,0.2 (0.0–0.3),0.0,96.4,1.49,0,0
+Reducto,reducto,97.1,94.5,98.7,89.4 (85.6–92.8),12.4,94.8,"0.21 (cloud, vendor time)",0 (107/107 documents; the record is per document),not recorded (cloud)

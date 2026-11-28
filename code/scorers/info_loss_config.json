@@ -1,0 +1,390 @@
+{
+  "scorer_version": "1.7.10",
+  "tokenizer_version": "num-v2",
+  "normalizer_version": "norm-v2",
+  "judge_reference_versions": {
+    "normalizer_version": "norm-v1",
+    "tokenizer_version": "num-v1.1",
+    "reference_extractor": {
+      "tool": "pdftotext",
+      "version": "4.00",
+      "options": [
+        "-raw",
+        "-enc",
+        "UTF-8"
+      ],
+      "page_split": "form feed"
+    },
+    "why": "judge verdicts are page properties; 1.3.0 reuses the verdicts made under these versions; 1.6.0 reuses them under the pre-visibility extractor (the page image the judge saw is unchanged)"
+  },
+  "judge_page_rule": "1.4.0 (owner, 2026-11-02): a judge verdict decides whenever one exists, both-signal pages included (without one, both signals -> unreliable). A page the judge finds unreliable whose judged numbers all match the image (at least judge.min_items) keeps its numbers in number metrics; only its words leave text metrics, on both sides. Judge corrections jc-v1 (scripts/info_loss_judge_corrections.json): a bullet glyph stored as another character counts as a match.",
+  "format_equivalence": "1.3.0 (owner, 2026-11-01): format differences that lose no information are free. Normalizer norm-v2: digits and letters split (80ms = 80 ms), superscript/subscript digits are their own token, NBSP/thin/apostrophe/TeX thousands gaps join, TeX backslash-percent = %, a tag needs a name. Tokenizer num-v2: % is not part of the value, a number that fails the declared decimal style is read in the other one, and reconcile() pairs a plain-space run with its joined number and a parentheses-only negative with its positive. Page placement still counts (a number on the wrong page misleads an agent).",
+  "reference_extractor": {
+    "tool": "pdftotext",
+    "version": "4.00",
+    "options": [
+      "-raw",
+      "-enc",
+      "UTF-8"
+    ],
+    "page_split": "form feed",
+    "visibility": {
+      "version": "vis-ref-v1",
+      "rule": "1.6.0 (owner, 2026-11-06, D1/D6): the parsing-design four visibility checks (decisions 9, 11) from the PyMuPDF text trace: outside the CropBox, render mode 3 or 7, opacity 0, layer off by default. pdftotext keeps the text and order; a word that PyMuPDF finds hidden is kept only up to its visible count. A page whose characters are at least ocr_layer_page_share invisible (an OCR layer under a scan) gets an empty reference and scores as scanned (decision 6: an existing OCR layer is untrusted).",
+      "ocr_layer_page_share": 0.5,
+      "ocr_layer_min_chars": 20
+    }
+  },
+  "layout_probe": {
+    "tool": "pymupdf",
+    "use": "page furniture positions, fonts, image area"
+  },
+  "adapters": {
+    "liteparse": "liteparse-markdown-pages/v1 (raw/markdown/parse-result.json pages[].markdown)",
+    "llamaparse": "llamaparse-items/v1 (raw/items.json pages[].items[].md, alt-text lines dropped)",
+    "reducto": "reducto-blocks/v1 (raw/response.json blocks[].content by original_page, Figure description dropped, <verbose> kept)",
+    "docling": "docling-adapter-v1 (derived/v1/document.json pages[].markdown by physical_page; tools docling-textlayer / docling-forceocr by manifest configuration)",
+    "mineru": "mineru-adapter-v1 (derived/v1/document.json pages[].markdown by physical_page; tools mineru-pipeline-auto / -pipeline-ocr / -vlm / -hybrid by manifest configuration A/C/B/D and frozen config hash; the <details> image-analysis text of blocks labelled mineru.image_analysis is left out under §1 rule 2)",
+    "unlimited-ocr-2": "uocr2-adapter-v1 (derived/v1/document.json pages[].markdown by physical_page; tool unlimited-ocr-2-single = manifest configuration B, config hashes 02d0031b and 99e4b025; image/chart blocks carry crop links only, no description text)",
+    "deepseek-ocr-2": "dsocr2-adapter-v1 (derived/v1/document.json pages[].markdown by physical_page; tool deepseek-ocr-2-grounding = frozen config hash 099005b8, configuration A grounding; image blocks carry crop links only, no description text)",
+    "oxr": "oxr-adapter-v1 (derived/v1/document.json pages[].markdown by physical_page; tools oxr-keephf (page Markdown as returned, keep_header_footer true) and oxr-nohf (vendor-default view: each Page-header / Page-footer block's own segment removed from the page Markdown), both frozen config hash b46b9a9c; Picture blocks carry crop links only, no description text; partial run A61: pages 3 and 7 failed for good and score as failed)",
+    "teleocr": "teleocr-adapter-v1 (derived/v1/document.json pages[].markdown by physical_page; tool teleocr-detection = frozen config hash 10aadd19, configuration A LAYOUT_MODE Detection; TeleOCR's own union_make page Markdown with header/footer/page-number blocks as emitted; image blocks carry crop links plus printed captions/footnotes, no description text)",
+    "ovisocr3": "ovisocr3-adapter-v1 (derived/v1/document.json pages[].markdown by physical_page; tools ovisocr3-structured = frozen config hash 5213662f (configuration A structured: the vendor's structured_to_markdown projection of the per-page JSON array, every category kept incl. header/footer) and ovisocr3-markdown = frozen config hash 5d0395a2 (configuration B markdown, page Markdown as returned); tables as HTML; image tags rewritten to crop links with no description text)",
+    "glmocr": "glmocr-adapter-v1 (derived/v1/document.json pages[].markdown by physical_page; tools glmocr-vendor = frozen config hash 07a38acc (configuration A vendor: the SDK's own label mapping, header/footer/number/footnote/aside/reference/header_image/footer_image regions abandoned as the vendor does) and glmocr-keepall = frozen config hash 13b5341a (configuration B keep-all: abandon classes and chart read as text, image stays a crop); the SDK ResultFormatter page Markdown as returned; tables as HTML; image links rewritten to crop links, chart crops the formatter leaves out added as crop links; no description text; chart text that B reads is in blocks only, not in the page Markdown; 1.7.7 glmocr-keepall-noref = the same 13b5341a runs with every `reference` container block's own segment removed from the page Markdown (the container spans a reference list whose entries are also read as reference_content blocks); every other class B reads stays in)",
+    "minicpmocr": "minicpmocr-adapter-v1 (derived/v1/document.json pages[].markdown by physical_page; tools minicpmocr-vendor = frozen config hash 76139b88 (configuration A vendor: the SDK's own label mapping, header_image/footer_image not read and header/footer/number/footnote/aside_text read but left out of the page Markdown as the vendor does) and minicpmocr-keepall = frozen config hash cb59632b (configuration B keep-all: header/footer images read as text, ignore_labels empty, image stays a crop); the SDK's own page Markdown; tables as HTML; image links rewritten to crop links, chart and seal crops added as crop links; no description text; the SDK drops the `reference` container region itself, so B has no duplicated reference lists); 1.7.9 minicpmocr-vendor-nochart and minicpmocr-keepall-nochart = the same 76139b88 / cb59632b runs with each `chart` block's own segment (the Chart to Table: HTML table of estimated values) removed from the page Markdown, the chart crop link kept",
+    "minicpmocr105": "1.7.10: minicpmocr-adapter-v1 (frozen code, imported by the 1.0.5 re-run) on trials/minicpmocr105/: minicpmocr105-keepall = config hash bfd2d481 (configuration B keep-all on minicpm-ocr SDK 1.0.5: header/footer images read as text, markdown.ignore_labels empty, show_formula_number true, table_figures separate, image stays a crop) and minicpmocr105-keepall-nochart = the same runs read as 1.7.9 reads the -nochart view; same adapter rules as minicpmocr"
+  },
+  "decimal_declarations": "scripts/info_loss_artifacts.json",
+  "text_similarity": {
+    "scorer": "rapidfuzz.distance.Levenshtein.normalized_similarity",
+    "threshold": 0.8
+  },
+  "image_dominant_share": 0.5,
+  "furniture": {
+    "band_share": 0.08,
+    "min_pages": 3,
+    "min_page_share": 0.5
+  },
+  "suspect_text_layer": {
+    "symbol_font_name_substrings": [
+      "symbol"
+    ],
+    "private_use_area": true,
+    "unmapped_glyphs": true,
+    "ocr_number_disagreement": true
+  },
+  "ocr_check": true,
+  "image_numbers": {
+    "rule": "1.5.0 (owner, 2026-11-02): an output number not in the text-layer reference is placed by copy (the k-th copy of v on a page is read by a family when that family reads at least k copies there), using the image_number_panel families other than the tool's own: verified when at least panel.min_other_families of them read it (neutral); image-supported when exactly one does (neutral); unverified on image-dominant pages (neutral); same-family-only when only the tool's own family reads it (counted against precision, reported); unsupported when no panel family reads it (counted against precision, reported as the unsupported rate). Image-number recall = output numbers among the numbers at least min_other_families other families read on the page but the text layer lacks, over those numbers (the pool differs per tool family)",
+    "headline": "number F1 = 2 * NR * NP / (NR + NP), pooled from pooled NR and NP; per artifact from that artifact's NR and NP",
+    "tool_family": "image_number_panel.families (single source of truth since 1.5.0)",
+    "unsupported_includes_same_family": true,
+    "unsupported_rule": "1.5.1 (owner, 2026-11-02): the unsupported rate counts every spurious output number that no panel family other than the tool's own reads: unsupported = same-family-only + read by no family. Same-family-only stays reported as a subset. NP, F1 and INR are unchanged (both already counted against NP)."
+  },
+  "image_number_panel": {
+    "version": "panel-v1",
+    "rule": "owner, 2026-11-02 (doc/market/ocr-panel-prompt.md): an image number counts for a tool when at least min_other_families panel families other than the tool's own read it on that page; the tool's own family never supports it. A family's vote is the multiset union of its engines (engines of one family give one vote). Votes come from raw OCR output only, never from a consolidated package. Frozen per scorer version; any change rescoring every tool and re-running the pool audit. The suspect-page signal keeps ocr.engines unchanged (judge hash).",
+    "min_other_families": 2,
+    "engines": {
+      "paddle": {
+        "family": "paddle",
+        "source": {
+          "ocr_cache": "paddle"
+        }
+      },
+      "easyocr": {
+        "family": "easyocr",
+        "source": {
+          "ocr_cache": "easyocr"
+        }
+      },
+      "lighton": {
+        "family": "lighton",
+        "source": {
+          "tool_output": "lightonocr-0.8B-grounding",
+          "config_hash": "61517248",
+          "adapter": "lightonocr-adapter-v1 (derived/v1/document.json pages[].markdown, grounding markers already stripped)"
+        },
+        "why": "full-resolution input (1B was downscaled to 1,540 px) and it reads figure text (plain skips it); 2,075 pages, 0 failed",
+        "known_weaknesses": "repetition on ~59 pages, 12 empty pages, chart value estimates (a second family is required)"
+      }
+    },
+    "families": {
+      "liteparse": null,
+      "llamaparse": null,
+      "reducto": null,
+      "paddle-text": "paddle",
+      "paddle-structure": "paddle",
+      "paddle-vl": "paddle",
+      "paddle-consolidated": "paddle",
+      "lightonocr-0.8B-plain": "lighton",
+      "lightonocr-0.8B-grounding": "lighton",
+      "lightonocr-0.8B-consolidated": "lighton",
+      "lightonocr-0.8B-consolidated-v2": "lighton",
+      "lightonocr-1B-plain": "lighton",
+      "lightonocr-1B-grounding": "lighton",
+      "lightonocr-1B-consolidated": "lighton",
+      "lightonocr-1B-consolidated-v2": "lighton",
+      "docling-textlayer": "paddle",
+      "docling-forceocr": "paddle",
+      "mineru-pipeline-auto": "paddle",
+      "mineru-pipeline-ocr": "paddle",
+      "mineru-vlm": null,
+      "mineru-hybrid": null,
+      "unlimited-ocr-2-single": null,
+      "deepseek-ocr-2-grounding": null,
+      "oxr-keephf": null,
+      "oxr-nohf": null,
+      "teleocr-detection": null,
+      "ovisocr3-structured": null,
+      "ovisocr3-markdown": null,
+      "glmocr-vendor": null,
+      "glmocr-keepall": null,
+      "glmocr-keepall-noref": null,
+      "minicpmocr-vendor": null,
+      "minicpmocr-keepall": null,
+      "minicpmocr-vendor-nochart": null,
+      "minicpmocr-keepall-nochart": null,
+      "minicpmocr105-keepall": null,
+      "minicpmocr105-keepall-nochart": null
+    },
+    "family_notes": {
+      "paddle": "PP-OCR, PP-Structure, PaddleOCR-VL, Paddle consolidation; Docling (RapidOCR/PP-OCR models); a Baidu model built on ERNIE/PaddleOCR-VL joins here; MinerU tier basic (mineru-pipeline-auto, mineru-pipeline-ocr: MinerU's packaged PP-OCRv6)",
+      "lighton": "LightOnOCR 0.8B and 1B, every mode and consolidation",
+      "unmapped": "liteparse, llamaparse, reducto: no panel family (llamaparse PaddleX-style labels unconfirmed, kept unmapped); mineru-vlm and mineru-hybrid (text from the MinerU2.5 VLM, no panel engine of that family); unlimited-ocr-2-single (Baidu Unlimited OCR 2, a DeepSeek-OCR-derived VLM, not built on PaddleOCR-VL; no panel engine of its family); deepseek-ocr-2-grounding (DeepSeek-OCR-2, no panel engine of its family); oxr-keephf and oxr-nohf (SoMark OXR-1.0, pretrained from scratch with its own D-FINE layout model; no panel engine of its family); teleocr-detection (TeleOCR, a 1.2B Qwen2.5-VL-architecture VLM in a MinerU-fork pipeline; no panel engine of its family); ovisocr3-structured and ovisocr3-markdown (OvisOCR3, a 0.8B Qwen3.5-based end-to-end VLM; no panel engine of its family); glmocr-vendor, glmocr-keepall and glmocr-keepall-noref (GLM-OCR, a 0.9B GLM-V-based VLM reading PP-DocLayoutV3 regions; no panel engine of its family); minicpmocr-vendor, minicpmocr-keepall and their -nochart views (MiniCPM-OCR 1.0, a MiniCPM-V (Qwen3.5-based) VLM reading PP-DocLayoutV3 layout regions, like GLM-OCR; no panel engine of its family); minicpmocr105-keepall and minicpmocr105-keepall-nochart (the same engine on SDK 1.0.5, same family rule)"
+    }
+  },
+  "ocr": {
+    "rule": "two engines from different model families must agree: a number is verified-from-image, or a text layer disagrees with OCR, only when both engines say so",
+    "suspect_rule": "ocr_judge",
+    "suspect_rule_options": {
+      "font_or_ocr": "spec as written: either signal makes the page unreliable",
+      "font_and_ocr": "both signals needed",
+      "ocr_judge": "both signals: unreliable; exactly one: the judge decides (OCR disagreement decides while a verdict is missing); neither: reliable"
+    },
+    "render": {
+      "tool": "pymupdf",
+      "dpi": 300,
+      "max_side_px": 4800,
+      "colorspace": "RGB"
+    },
+    "suspect_min_ref_numbers": 3,
+    "suspect_missing_share": 0.3,
+    "engines": {
+      "paddle": {
+        "family": "PP-OCR (Baidu PaddleOCR)",
+        "runtime": "Collection/tools/paddle_ocr/.venv/Scripts/python.exe",
+        "mode": "text",
+        "overlaps_candidates": [
+          "PaddleOCR / PP-Structure (BRD shortlist, later)",
+          "Docling (RapidOCR backend option)",
+          "LlamaParse (PaddleX-style layout labels; unconfirmed)"
+        ],
+        "lang_models": {
+          "default": {
+            "det": "PP-OCRv6_medium_det",
+            "rec": "PP-OCRv6_medium_rec"
+          },
+          "Japanese": {
+            "det": "PP-OCRv5_server_det",
+            "rec": "PP-OCRv5_server_rec"
+          },
+          "Simplified Chinese": {
+            "det": "PP-OCRv5_server_det",
+            "rec": "PP-OCRv5_server_rec"
+          },
+          "Traditional Chinese": {
+            "det": "PP-OCRv5_server_det",
+            "rec": "PP-OCRv5_server_rec"
+          },
+          "Korean": {
+            "lang": "korean"
+          },
+          "Greek": {
+            "lang": "el"
+          },
+          "Arabic": {
+            "lang": "ar"
+          }
+        }
+      },
+      "easyocr": {
+        "family": "EasyOCR (CRAFT detection + CRNN recognition)",
+        "runtime": "tools/easyocr/.venv/Scripts/python.exe",
+        "pinned": {
+          "easyocr": "1.7.2",
+          "torch": "2.7.1+cu126"
+        },
+        "model_dir": "tools/easyocr/models",
+        "overlaps_candidates": [
+          "Docling (EasyOCR backend option)"
+        ],
+        "readtext": {
+          "paragraph": false,
+          "decoder": "greedy"
+        },
+        "lang_models": {
+          "default": {
+            "langs": [
+              "en"
+            ]
+          },
+          "Portuguese": {
+            "langs": [
+              "pt",
+              "en"
+            ]
+          },
+          "Serbian (Latin script)": {
+            "langs": [
+              "rs_latin",
+              "en"
+            ]
+          },
+          "Japanese": {
+            "langs": [
+              "ja",
+              "en"
+            ]
+          },
+          "Simplified Chinese": {
+            "langs": [
+              "ch_sim",
+              "en"
+            ]
+          },
+          "Traditional Chinese": {
+            "langs": [
+              "ch_tra",
+              "en"
+            ]
+          },
+          "Korean": {
+            "langs": [
+              "ko",
+              "en"
+            ]
+          },
+          "Latvian": {
+            "langs": [
+              "lv",
+              "en"
+            ]
+          },
+          "Danish": {
+            "langs": [
+              "da",
+              "en"
+            ]
+          },
+          "French": {
+            "langs": [
+              "fr",
+              "en"
+            ]
+          },
+          "German": {
+            "langs": [
+              "de",
+              "en"
+            ]
+          },
+          "Arabic": {
+            "langs": [
+              "ar",
+              "en"
+            ]
+          },
+          "Spanish": {
+            "langs": [
+              "es",
+              "en"
+            ]
+          },
+          "Turkish": {
+            "langs": [
+              "tr",
+              "en"
+            ]
+          },
+          "English and French (ISO standard, bilingual header also carries Russian)": {
+            "langs": [
+              "fr",
+              "en"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "judge": {
+    "rule": "pages where exactly one suspect signal fires are judged by a vision-capable sub-agent reading the page image (scripts/info_loss_judge.py); the agent's identity is not recorded",
+    "render": {
+      "tool": "pymupdf",
+      "max_side_px": 1568,
+      "colorspace": "RGB",
+      "format": "png"
+    },
+    "max_numbers": 60,
+    "max_lines": 12,
+    "line_share": "lines with private-use, U+FFFD or control characters are judged first; the page share weights each group by its line count",
+    "unreliable_share": 0.3,
+    "min_items": 3,
+    "audit_sample": 50,
+    "seed": 20261027,
+    "batch_size": 15,
+    "prompt_version": "judge-v1"
+  },
+  "gold_tables": null,
+  "gold_table_seed": null,
+  "gates": {
+    "number_recall_min": null,
+    "number_precision_min": null,
+    "contradictions_max": null,
+    "relationship_accuracy_min": null,
+    "relationship_type_floor": null
+  },
+  "margins": {
+    "contradiction_rate": null,
+    "relationship_accuracy": null,
+    "number_precision": null,
+    "text_recall": null
+  },
+  "page_counts": "1.2.0: every page record carries raw counts (scripts/info_loss_score.py COUNT_KEYS) from the same matching scoped to that page; cells are sums of counts, ratios are computed from the sums",
+  "page_class": {
+    "version": "pc-v1",
+    "rule": "pre-parse signals only, first match wins: text layer under min_text_chars non-space characters -> scanned (page has images) or blank (none); image share >= image_dominant_share -> image-dominant; font/Unicode flag or two-engine OCR number disagreement -> native-suspect; else native-trusted. The judge verdict is never an input; it measures how often the class is wrong",
+    "min_text_chars": 20,
+    "image_dominant_share": 0.5
+  },
+  "cells": {
+    "counted_statuses": [
+      "scored",
+      "image-dominant",
+      "output-empty",
+      "failed"
+    ],
+    "min_documents": 30,
+    "min_documents_status": "provisional, owner decision pending (region-scoring handover section 6.4); below it a cell reports insufficient evidence"
+  },
+  "routing": {
+    "rule": "each capability is scored on its own; no blended score picks a tool. Per capability: best single tool; class oracle (best tool per page class, chosen after the fact); feature router (best tool per page class chosen leave-one-document-out, the best single tool where the class has fewer than cells.min_documents training documents); page oracle (best tool per page after the fact, an unreachable ceiling). Number F1 is still reported per tool but is not a routing capability",
+    "metrics": {
+      "number_recall": "higher",
+      "number_precision": "higher",
+      "unsupported_rate": "lower",
+      "text_recall": "higher",
+      "image_number_recall": "higher"
+    },
+    "reference_only": [
+      "llamaparse",
+      "reducto"
+    ],
+    "reference_only_reason": "cloud parsing services (owner, 2026-11-01): scored and reported as a reference, never a cell leader or a routing choice"
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261027,
+    "interval": 0.95
+  }
+}

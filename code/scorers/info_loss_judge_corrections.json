@@ -1,0 +1,12 @@
+{
+  "schema": "info-loss-judge-corrections/v1",
+  "version": "jc-v1",
+  "owner_decision": "2026-11-02: format is free (memory scorer-format-equivalence); a bullet glyph stored as another character loses no information",
+  "applied_by": "scripts/info_loss_judge.py collect, before decide(); the verdict files are never edited, decisions.json lists every relabelled item",
+  "rules": [
+    {"id": "leading-bullet-glyph",
+     "applies_to": "lines labelled garbled",
+     "rule": "relabel to match when the judge's reading starts with one of `bullets` and the text-layer line equals that reading once the first character of each is dropped (whitespace collapsed)",
+     "bullets": "→➔➜➤➢►▶▸•●◦▪■□◆◇–—-*✓✔"}
+  ]
+}

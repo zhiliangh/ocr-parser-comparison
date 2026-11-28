@@ -1,0 +1,108 @@
+doc_id,title,pages,features,sha256
+A01,Hatamoto: running velocity and turning energy cost,8,native_text;two_columns;table;chart;units;footnotes,7dbdcd41fc4628c685f92309c3525b783e67a767981f9d8dc29bd37e78a49e5e
+A02,SoccerMap,16,native_text;table;diagram;spatial_chart;formula,e9e26074d9d22fa21789e61ab0487cbf9c102c943be2940343c4a8e12868f03e
+A03,Brinkschulte: English players and penalties,5,native_text;two_columns;chart;uncertainty;numeric_prose,89652dcf0b2f1513bb3cc4d33b2cb88ea67d88c44acb038c896f10e75c8cb2f2
+A04,"Lago-Penas: winning, drawing and losing teams",12,native_text;two_columns;table;merged_headers;footnotes;signs,801e63fe8b01b799ee07f3eb56bd949532605633a5744aa8d5e3b103fdbfa3b6
+A05,Roberts: perceptions of natural grass and football turf,6,native_text;table;stacked_chart;units;footnotes,c549ef911af6ea19cfba4b0a03996b1b5a213cb57c38bd4a50317f533ddd9716
+A06,Hong: Tokyo volleyball aerodynamics,7,native_text;table;chart;multi_series;units,57843a46bb3550216684aad8553feeffb9f160aa72632070c36291285dbb85d1
+A07,FIFA: Handbook of Test Methods for Goals,22,native_text;table;merged_headers;diagram;units;inequalities,b930f9b137b5d8daf41daa027e9d4e7b69475dbfaa44e5008391950f2022caff
+A08,UEFA: PSV-Juventus team statistics sheet,1,native_text;table;rotated_headers;merged_headers;dense_numbers,8115959adce7225016bb7a5a91c3bb59133592b06760fff1c9eb7745e7510cef
+A09,Bray and Kerwin: direct free-kick flight,12,native_text;two_columns;formula;table;diagram;symbols,a561c89f7d4fd9978666fbaf14ec3ff7204a666c76e3b2d210d5debd1622f44f
+A10,Gordon: planar reaching accuracy II,20,scan;two_columns;chart;polar_chart;degradation,60aad748892402563f4c599a586f602e094c5787ccdb39915ffb5a8c32b2ff79
+A11,Rakojevic and Mrdakovic: kicking speed and accuracy,8,native_text;two_columns;non_english;diacritics;chart;diagram;blank_page,0ff434260a9114f36a8e16b6e1a20955a588288c6ba255603d0bb59026afebe6
+A12,Johnston: standardisation of acceleration zones,8,scan;table;dense_numbers;units;footnotes,70643564faf1444cf3993f93a6e0f82a5aff3d3e9775254ed82a2d985e2c41b2
+A13,IFAB: 1902 AGM minutes,6,mixed_native_raster;historical_scan;two_columns;page_identity,95630950cb50b0c1a64b133fb4b4e87ce7d35c63a53f455904e94d44dda6a0d0
+A14,UEFA: Womens Champions League 2024/25 report,92,native_text;long_document;chart;diagram;multi_columns;footnotes;page_identity,1415992ad33384c0ae906f7a4a52c281303d0ec69ed5ce7b07b0d96cebcca3a1
+A15,Kos Angle and football expected-goals models,13,mixed_native_raster;formula;table;cross_page_table;metric_direction,69884f3f05dac2e44ea2855f74ebea7d3b219bb6906542da375f0637f21ca887
+A16,Milner and Scobie: ordinary and inverse Magnus effects,31,native_text;formula;chart;multi_series;symbols;inequalities,068de40b5b2a75cfc5b06b0c55884b94e1d91b98c9742bfbe02a0935d082fd9c
+A17,JSME: aerodynamic force-estimation error analysis,8,native_text;two_columns;non_english;formula;chart;symbols,f842c9839065d0622a0a3ff8e13579ca93986ae26e11c1cd4894e4003dcb80bb
+A18,"International Football Theory and Practice, issue 10",62,native_text;long_document;non_english;multiple_articles;formula;diagram,a0d1c1e9ba1047ba71f08d513e40ea847c3d84f95febc8a0c3b1e194aa442725
+A19,Hong and Asai: Korean nonspinning-ball preview,1,native_text;two_columns;non_english;partial_source;watermark,1c7730b84d98287aa5514596a151ef3f40cd7b9484faf703fcc5ce337c6edc02
+A20,Capturing Uncertainty in Human Motion,21,native_text;two_columns;formula;table;diagram;appendix;page_identity,03c81a2ebca6d5f009189f78275b204119dfeab9a9b5a09f030427ad46fe0222
+A21,UEFA: 2026 Champions League final team statistics,1,team_period_mapping;dense_numbers;rotated_headers,59f1a40c304c05a34788c35d21205af59780a1536909d8b7529df03ff96f4186
+A22,FIFA: Qatar–Ecuador 2022 post-match report,52,report;charts;team_mapping;multiple_sections,14f28b138552be1bc9d1c40cba03c7c4d0e44c6f1e4599da34677ef79d381b2b
+A23,Karlis and Ntzoufras: Bayesian modelling with Skellam goal differences,13,formula;statistical_tables;probability,33c9f7a191987af4994ea4128ca272ee9c85795f58f52a58e1a754121ca2bc0f
+A24,Hewitt and Karakus: player- and position-adjusted expected goals,16,model_comparison;metric_direction;tables,f21dc092d5e022d55f2e2190a8697aa4d56fb5350fe4f016cb1cd0b2b5957f7a
+A25,Decroos et al.: Actions Speak Louder than Goals,11,formula;model_comparison;football_actions,7c4e4942c8ecb9f2c3c0e9b3d4cfe753f0212238abb7007fea8bd98268bf1b7f
+A26,Gu et al.: Player Pressure Map,13,spatial_chart;formula;diagram,b01403cc6dc644ba0bb7dd6eef6330a854281bf81de89e348203a9f2884461fe
+A27,Ben Brahim et al.: repeated multi-change-of-direction agility test (2024),12,statistical_tables;units;uncertainty,f4797de0415416a576ce7d98c6fb4057202df8ff399629cdc7f075bc78208d72
+A28,Morin et al.: individual acceleration-speed profile in situ (preprint),7,formula;units;chart,2251aabd1f930efbdc2f8f79ca405aaed597815c83f9f2ec189ddf0dfcce95ef
+A29,"Wu et al.: ISB joint coordinate systems, part I",6,coordinate_diagram;formula;anatomical_labels,095ca96e186663b8abff7264b953995bad6aaefdb2373a308e8d155490ad9cf2
+A30,Dupeux et al.: The spinning ball spiral,13,formula;scientific_plot;symbols,ebf1086c25f3a8f63b5081f5a5d424b469f1f63dff1c5937f950874e5a1e359e
+A31,Dzielski and Blackburn: aerodynamic torque on a spinning American football,13,formula;scientific_plot;units,bee731c66d8522fc6dded1dc9bae2700410a8830aaf200a56740bdcff63787c3
+A32,IFAB: Laws of the Game 1939–40,7,historical_source;facing_page_spread;native_text;procedures,93f0061400739ec9423c828f9ce7b68d36cb088875593a61afd5d4806f869342
+A33,FIFA: football turf test methods 2012,50,manual;procedures;inequalities;tables,43a88c14520de8f4fc1f6cebe448b881d436f2ed7dca2330ad91a9604b642f6f
+A34,Latvian youth football formats 2026,7,non_english;format_rules;tables,c881121dffe10a7c72d85cbc5667d872b88e8642e717765714eaf2df0a39536f
+A35,DBU: penalties from the goalkeeper perspective,26,non_english;review;charts,826439c1727eb5d5b91e23f9f1c2f5a39265bd824ffb220b1f1749bfa77874e0
+A36,Silveira: World Cup 2018 offensive effectiveness,10,non_english;statistical_tables;diacritics,f42c3a78709277de0eaa968ceabf1b5969c5027c7a9614336069c258886d60ac
+A37,Steffen et al.: Paris sportifs au football — l’intérêt des expected goals,6,non_english;formula;scatter_plot;decimal_comma,dabbab0441032ab35674bfa8f40e8b665cbe83524267bd659298e27535e043fe
+A38,Raith: Analyse des Bundesligafußballs anhand von Spielstatistiken,49,non_english;long_document;statistical_tables,dab139298d1dc9a1c1559edb096f6ec729c94e9c78d4d897a6fb68fb5cd07476
+A39,"Kariyama et al.: supporting-leg strength, jump ability and instep-kick speed",16,non_english;statistical_tables;chart,73e08606de7857dd026f492c77f0addaa74696028945bb0e0b1e80f5672ef212
+A40,"International Football Theory and Practice, issue 2 (2020.2)",42,non_english;multiple_articles;statistical_tables;printed_page_offset,82f9640c30cd55a13149a3ba8b3f50c8c434df3546f7fe94953f06c6b5c0a66b
+A41,Haugen et al.: The role and development of sprinting speed in soccer,24,image_only;review;tables;chart,d17868ff16029bb7a017250da895653940972fa3bbee136b4158a9d6abc69046
+A42,Wakai and Fujimoto: soccer long kicking and grading ability (2022),7,image_only;non_english,55fc17d370e2a117513aa1dc86ee29eb9b0d24f32933d594dc63d60ca6eca508
+A43,"Japan Sports Association: analysis methods for ball games, first report (1987)",28,image_only;non_english;long_context,128ac2e04b18dcea5c180ec74eaccae7254f7bd5a1d3c520315b79e2471fa62b
+A44,Last-touch detection supplement: FIFA EPTS test report,9,supplement;tables;source_extent,b7cc6fbe209e7dd63a771b231f83ae687d81443bcf44ba7a2ff05ed1f66c5640
+A45,Semi-automated last-touch detection,13,main_paper;model_comparison;diagram,885272b23aa65fe9255247f7e58a78fa77b2c40e7ad8560f8d348b97b2c2721a
+A46,Physics-Based 3D Ball Trajectory Reconstruction — supplementary material,5,supplement;source_extent,5d9601422ffecb030871f58530e8c86702f084f7f89f323545256b466d9c413f
+A47,Crotty et al.: Sprint start performance — figure holding,8,figure_heavy;chart;source_extent,ee6e6217b134e386f8fde080e9e49b4cfe3b0ed2c8ae28cceeab9ba01d945bc1
+A48,ASTM D1894-24: printed product/scope webpage,3,printed_webpage;source_extent;standard_scope;units,31983454808b3e8f319a7e76017f4107e4d78528f25a218adae16957fa6b4397
+A49,CIES Football Observatory: Prospect Sheet glossary,2,glossary;definitions;units,0b9a60a8928d15abdbe85fdfd700a0e1ba6992aaac235a9de7a31e9f4e36d25c
+A50,Wu et al.: ISB upper-limb joint coordinate systems,12,coordinate_diagram;anatomical_labels;symbols,0cb8976c6bbe0e4314b9da002386025abc71c3311ffb353390d11a6c85aa15da
+A51,FA: FutureFit Know Your Format,60,manual;format_rules;age_mapping;diagram,72315b9d0c5222654f2357b7acb921860150723653cfc08f6f6e4b6e6f9841d6
+A52,FIFA: More sustainable stadiums — Russia 2018 technical report,24,technical_report;sustainability;tables;diagram,c4d83448a435396f5e9afefdf107d23ea7e09932e5a6b2852edd15f134e7dc62
+A53,Reina et al.: ball effects on sprint/direction tests in CP-football,16,statistical_tables;groups;uncertainty,0ce251b188f429d757e6ef62279c0b68024e20827ff2a1b088840ab805fd8959
+A54,Mieda and Kokubu: Head movements affect ball-trapping skill acquisition,18,accessibility;experiment;diagram,20327eaed133bc6216d7443bb18ffbbc13ced3e1b59c38fa5ddcfa6eaedb282f
+A55,Costa et al.: System of tactical assessment in Soccer (FUT-SAT),15,bilingual_abstract;taxonomy;diagram;en_body,92320a1f11a6b4457b48691da3049c4e5a602786351d2496c92627c22ae4ca0f
+A56,Opponent quality and youth-football offensive efficacy (Retos 2022),11,bilingual_abstract;statistical_tables;en_body,0cc8bdc3bc1cb32544e45a26db2e88e96ceed26d47996cd0af9682abf5bf1654
+A57,DBU: penalties from the shooter perspective,46,non_english;review;diagram,7385ce330ded469865df177dbeaa68507a37d54231ff5ecd0d7efa4b557d5cf2
+A58,Hirashima et al.: goalkeeper shot-stop failure regression validation,11,non_english;formula;chart,86c7b4aab9ff6ed704d66156717f2022d96c99de95cf63ba972f26b4ff4a283b
+A59,"Wiig et al.: passing-network difficulty, risk and potential",25,network_diagram;graph;tables,255562d6fc6709417dfa83a6d0fdcaef214cd60eec383b1b0a6595fa93894c0e
+A60,Expected Pass Turnovers (xPT),10,model_comparison;formula;spatial_chart,458824a96d39fe225755789b5883b5b264ced5290d7bc1f9e1ae8c9f07c1d3b9
+A61,Zakaria et al.: adapting the Barrow dribbling test by ball-touch frequency,17,rtl;arabic;numerical_tables,5072fe699b81001008ff80453918e5d9a321d6be6d60a2b666b3265bf31827ef
+A62,Athens 2013: gender effects on ball-kicking technique in amateur footballers (Greek dissertation),25,greek;image_only;dissertation;identity_check,2d00355a7f6764b2027a87e18179e22384d2219880c8fb9f39241f55585341f7
+A63,Jin and Shin: biomechanical comparison of two goal-kick motions,16,korean;scan;biomechanics,34484eb44ca385496c867a4732b284fc3e2c03caee5eafee115189bb6fb14dd7
+A64,GB/T 22517.5–2024: sports-field requirements and test methods — football,19,standard;chinese;scan;requirements,e4724f2a8f7e5c0f03a0c77c75e8c70c334d3365ee45dee93c628fecbd2a0c41
+A65,Taiwan school science fair: factors affecting ball coefficient of restitution,14,traditional_chinese;counterevidence;mechanics,886b2b9bbf9a13affcbca8cebe6649e7adf3b6b5272f57ded1d80f2114531a77
+A66,Ríos: analysis of the 30-metre speed test with and without a football,58,spanish;scan;dissertation,6bb92412529dd99ba2ae6d961442fa3e11f676e3519c1a1e281dedc60d6613e7
+A67,Tunçel: Futbol toplarının çarpışma dinamikleri (football impact dynamics),135,dissertation;long_context;language_check,7fcc50369068eeecbbb31e5c9e57a6be563bc83637d5a9b33dcc97f4662623da
+A68,Swiss Football Association: Testmanual,9,german;test_manual;scoring,925440f65762e56cc763591380500f1e412454f4f8bff746abbec6d8f9500745
+A69,Ruschel et al.: simple reaction time by football category and position,10,portuguese;reaction_time;groups,0a4d936fbc4c1fdc42a61bebd3793b027ad31b3675533b2942405d1aa9e6e9c5
+A70,Leal Ferreira: Nota complementar sobre o famoso chute de Pelé,2,complementary_note;equations;two_pages,89bb1d4222306f4e1f038834c8570fd60f034a33e403523ea8e9adee5f986a25
+A71,Sixth Japan Society of Sports Performance conference: programme and abstracts (2020),14,japanese;conference_programme;multiple_abstracts;article_boundaries,200660857e1b783eaaa096735a60fd1c71910d6ca37f37e63917ba4861a2b3fa
+A72,Akenhead: acceleration-dependent validity and reliability of 10 Hz GPS — poster,1,poster;single_page;gps,1021c834a4c03f252f7c46a85e9bb9af29d6187297a2dd9018dac5632bf14d18
+A73,Zago et al.: Dribbling skill determinants in youth soccer players — poster,1,poster;single_page;visual_layout,b9b0f2c81dde98a5b3a8f16a69664279cce62ad2e66fc23f6b2b3a836ccbe037
+A74,Dørge et al.: Erratum — corrected Figure 1 labelling,2,erratum;correction;source_extent,8400aeb5a845bcdd1ad443c4c10a38d4c321d73bec57708cacb1d28b12db090e
+A75,MARCA: 100.000 penaltis bajo la lupa — newspaper infographic spread,1,infographic;single_page;visual_statistics,b43ee0cd07d43f6b4eeeef5bc9107232002e07a30b6f4ae680bc8072095d562c
+A76,Bassek et al.: An integrated dataset of spatiotemporal and event data in elite soccer,11,data_descriptor;schema;spatiotemporal,cb2fbac9050e1edbb5423403a01b3dfc92b68d15d7d57a410c0c16dac431af33
+A77,UEFA Futsal EURO 2022: Tournament Review,80,futsal;tournament_report;long_context,723d9aa99094957ff636b77f9e221186b9acd7568167eee1c7f6f7ef573137fc
+A78,Baker: The playing quality of turfgrass sports surfaces — chapter 14,9,chapter;page_images;source_extent,091b416b1eecbee374eacf74558a8242e103254f29b3032ca5d95c2ba8b3683b
+A79,Haugen et al.: Correction Factors for Photocell Sprint Timing With Flying Start — publisher preview,2,publisher_preview;source_extent;paired_version,28f3659c6caecda77de9eb23965eeee7a6dfab8c38153d9ded0797709db6f2c2
+A80,Haugen et al.: Correction factors for photocell sprint timing with flying start — author manuscript,11,accepted_manuscript;paired_version;timing_correction,7e0179f767573cb63072ff6648f898335aa2dc6502fc37d2296bff1919c77b91
+A81,Pszota: Determination of the drag coefficient by analysing the trajectory of a football,12,english;equations;trajectory;language_identity_check,0a293fa77f6827e2172a3aa00354888492b81ecf9f3fb9c7cf184f85154f69fd
+A82,"DBU: Straffesparksprojektet — 4,299 youth shootout kicks",24,danish;youth;federation_report,c762bee0041df788a2690747cc00477e3018b0557322b86c202c3ba398cca80b
+A83,WO 2010/055276 A1: ball control component patent,34,patent;claims;drawings,a40d8da1d206537654df8b30689509754b71d8689a116177570ea1cb3aae8455
+A84,ISO 2533:1975 — Standard Atmosphere preview,15,standard;preview;atmosphere,861fd1c2761500648d937b03ce378a0a68773ba6b7293cc4e52f58ded75721eb
+A85,SIST EN 16027:2012 / EN 16027:2011 — goalkeeper protective gloves preview,11,standard;slovenian_front_matter;preview,4760125d23fc06b376b571dfdad21ef27a394918c37159a099646e83ad9b3ce5
+A86,IRCOBI 2007 proceedings — table of contents,6,contents_only;navigation;multiple_works,30d4bcf6ebe1517c97276c935d29d00edf31f3356dfccb42b2035e83b436c2f0
+A87,Stephen Robert Reid: Publications,19,bibliography;citation_boundaries,ac4dd2826c1367c82e5fc3cbbc5dbf845c95e53dcfb5995431748e8322749237
+A88,sportscotland: Natural turf — Design Guidance 103,5,design_guidance;datasheet;cross_sections,6da8550ccd27b2ab77a37844396ec507b089414b49746e7c30e0b2df69304a68
+A89,Stats Perform: pressure tables — assembled archived images,3,archived_images;assembled;tables,4ad3492e063a976233c3d53bb3e29fb4f49d22ae0692e8453c281cf61c5d6f48
+A90,Marcori et al.: footedness in five leagues — supplementary material,2,supplement;grouped_statistics,c363ee02115c886e4bba752219372e2c6a28eee8d9a59d7721a3e2567f5a7b97
+A91,Dou et al.: supplementary Table S1,1,single_table;supplement;wide_layout,09c7b01f2b3254977df0e13a52d25bdfe0aac63c19c81aed930671e9ce6dc4a9
+A92,Tahara: KAKEN 22700638 final research report,5,grant_report;japanese;administrative_fields,6c7eaa47b669941f61f07758d24604b920569280ba2935720fef368588124d97
+A93,UEFA: launch of Roteiro EURO 2004 match ball — media release 157,1,media_release;dated;promotional_claims,c4728cf4d04c82edcba64405f6c930302ea5c70d186c22420b3c2f24568e5e47
+A94,Dunlop: comment on the NBI ball-roll report,2,commentary;counterargument;linked_work,c1ee757ee4b4f3bb2b701a1d81e45f3b882e5b27b1a625b2dd43d44bccac0697
+A95,Norwegian Building Research Institute: Ball Roll report,6,technical_meeting;measurement_methods;linked_work,a019073a3bb65d2fabda3f4ddb9319e063a7876712b062efa0231e2b1d1ae69e
+A96,Mark Harrod: goals brochure 2025,25,commercial_catalogue;products;dimensions,f9af139d7c92cdd05ede7e42897071ad58fdfe5c73ac8e4e915e68e0028d5e24
+A97,Ritzer and Fösel: Kopfball als Modellexperiment,4,german;teaching;experiment,313f341bd48c21c8b83965ae239afc45b101590150464f21464865f01e3a50d6
+A98,World Rugby: Rugby Turf Performance Specification,23,rugby;specification;requirements,6c24a2834cfccfc3e91a9ab843653dd5e39ab545bd17db598ce442d18487b36a
+A99,Vidal-Codina et al.: Online Resource 1,14,supplement;algorithms;event_detection,a6e27544ba2d4b06a01b33f349d47926ad601b7c112d2c2686b27be25612d3cf
+A100,Choi et al.: impact-based trajectory planning for a kicking robot,7,robotics;algorithm;diagrams,fa17ceef8e48c77320ede604a652847f6c33c95bc145068a32b14f4a4eaa9265
+A101,Schepers: dribble research presentation,5,presentation;slides;pose;pipeline,3f67a8a5bdd222624918c9a0a4c65c6bbcb2c467e5dc4528f3162668696b5130
+A102,ITSA: socketed goal fitting instructions,2,assembly_instructions;parts;dimensioned_drawing,e8d670ef34488cbbc3137112c6b5d8ee1ec9a8fa9f053c66fca15d89cc30d2c2
+A103,UEFA: circular 48/2025 on pitch quality guidelines,2,administrative_circular;date;signatory,0cb89c1ec61222cb80da169f603e6ab5626a13299451967f4be2e9d1df3d5401
+A104,FIFA: Questions and Answers to the Laws of the Game (2006),23,question_answer;historical_rules;numbering,abe04e7cf43430586c6f73507f13cfc3eac0dea2d324e27bd2fb0e0fff1d8e40
+A105,Sports Engineering: submission guidelines for authors,8,author_guidelines;checklist;links,fc2df7dca8a42ddd4ce840144b01e296577d2554ec946e31318d858fc09d37c0
+A106,Reid: William Johnson — biographical memoir,15,biography;portrait;chronology;bibliography,b2e099cfb3a41b9e124bc6c44b91f0652c71e93463ab3b4c42df31befdceb409
+A107,CONMEBOL Libertadores 2026: Manual de Clubes (Portuguese),288,portuguese;long_manual;forms;administration,45a09e8dada3552db8c3062d368711544e514f860841289632826f19eeaf6674
